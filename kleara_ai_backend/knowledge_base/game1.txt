@@ -1,0 +1,4 @@
+Game: Shape Matching
+Description: A simple game where the user has to match shapes.
+Difficulty: Easy
+Objective: Learn basic shapes.

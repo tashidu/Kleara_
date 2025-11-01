@@ -35,11 +35,12 @@ Thumbs.db
 
 # Models and datasets (optional if too large)
 app/models/*.h5
+app/models/*.safetensors
 app/models/*.pt
 app/models/*.pkl
 data_collection/*.csv
 data_collection/*.mp4
-
+app/models
 # Docker
 *.dockerignore
 *.env.docker
