@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pycache/
+*.so
+
+# Virtual environment
+.venv/
+venv/
+env/
+.env/
+
+# Environment variables
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE / Editor folders
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Models and datasets (optional if too large)
+app/models/*.h5
+app/models/*.pt
+app/models/*.pkl
+data_collection/*.csv
+data_collection/*.mp4
+
+# Docker
+*.dockerignore
+*.env.docker
+
+# Coverage reports
+.coverage
+htmlcov/
+
+# Python cache / pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Others
+*.swp
