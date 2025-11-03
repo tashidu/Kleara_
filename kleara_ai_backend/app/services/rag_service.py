@@ -6,22 +6,22 @@ class RAGService:
     def __init__(self):
         self.client = chromadb.Client()
         self.collection = self.client.create_collection("game_knowledge_base")
+        self.load_and_embed_knowledge_base()
         openai.api_key = os.getenv("OPENAI_API_KEY")
 
-    def load_knowledge_base(self, directory="knowledge_base"):
+    def load_and_embed_knowledge_base(self, directory="knowledge_base"):
         documents = []
         for filename in os.listdir(directory):
             if filename.endswith(".txt"):
                 with open(os.path.join(directory, filename), "r") as f:
                     documents.append(f.read())
-        return documents
-
-    def create_embeddings(self, documents):
-        self.collection.add(
-            embeddings=self.get_embeddings(documents),
-            documents=documents,
-            ids=[f"id{i}" for i in range(len(documents))]
-        )
+        
+        if documents:
+            self.collection.add(
+                embeddings=self.get_embeddings(documents),
+                documents=documents,
+                ids=[f"id{i}" for i in range(len(documents))]
+            )
 
     def get_embeddings(self, texts):
         response = openai.Embedding.create(
